@@ -1,0 +1,80 @@
+======== Resolving module 'react' from '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/declarations.d.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'react-native'.
+'paths' option is specified, looking for a pattern to match module name 'react'.
+Found 'package.json' at '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/package.json'.
+Loading module 'react' from 'node_modules' folder, target file types: TypeScript, JavaScript, Declaration, JSON.
+Searching all ancestor node_modules directories for preferred extensions: TypeScript, Declaration.
+Found 'package.json' at '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react/package.json'.
+Entering conditional exports.
+Saw non-matching condition 'react-server'.
+Matched 'exports' condition 'default'.
+Using 'exports' subpath '.' with target './index.js'.
+File name '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react/index.js' has a '.js' extension - stripping it.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react/index.ts' does not exist.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react/index.tsx' does not exist.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react/index.d.ts' does not exist.
+Failed to resolve under condition 'default'.
+Exiting conditional exports.
+Found 'package.json' at '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/@types/react/package.json'.
+Entering conditional exports.
+Saw non-matching condition 'types@<=5.0'.
+Matched 'exports' condition 'types'.
+Entering conditional exports.
+Matched 'exports' condition 'default'.
+Using 'exports' subpath '.' with target './index.d.ts'.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/@types/react/index.d.ts' exists - use it as a name resolution result.
+'package.json' has a 'peerDependencies' field.
+Resolving real path for '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/@types/react', result '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/@types/react'.
+Resolved under condition 'default'.
+Exiting conditional exports.
+Resolved under condition 'types'.
+Exiting conditional exports.
+Resolving real path for '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/@types/react/index.d.ts', result '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/@types/react/index.d.ts'.
+======== Module name 'react' was successfully resolved to '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/@types/react/index.d.ts' with Package ID '@types/react/index.d.ts@19.2.18'. ========
+======== Resolving module 'react-native-svg' from '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/declarations.d.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'react-native'.
+'paths' option is specified, looking for a pattern to match module name 'react-native-svg'.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/package.json' exists according to earlier cached lookups.
+Loading module 'react-native-svg' from 'node_modules' folder, target file types: TypeScript, JavaScript, Declaration, JSON.
+Searching all ancestor node_modules directories for preferred extensions: TypeScript, Declaration.
+Found 'package.json' at '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react-native-svg/package.json'.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react-native-svg.ts' does not exist.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react-native-svg.tsx' does not exist.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react-native-svg.d.ts' does not exist.
+'package.json' does not have a 'typesVersions' field.
+'package.json' does not have a 'typings' field.
+'package.json' has 'types' field 'lib/typescript/index.d.ts' that references '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react-native-svg/lib/typescript/index.d.ts'.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react-native-svg/lib/typescript/index.d.ts' exists - use it as a name resolution result.
+'package.json' has a 'peerDependencies' field.
+Resolving real path for '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react-native-svg', result '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react-native-svg'.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react/package.json' exists according to earlier cached lookups.
+Found peerDependency 'react' with '19.3.0' version.
+Found 'package.json' at '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react-native/package.json'.
+Found peerDependency 'react-native' with '0.88.1' version.
+Resolving real path for '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react-native-svg/lib/typescript/index.d.ts', result '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react-native-svg/lib/typescript/index.d.ts'.
+======== Module name 'react-native-svg' was successfully resolved to '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/react-native-svg/lib/typescript/index.d.ts' with Package ID 'react-native-svg/lib/typescript/index.d.ts@15.16.0+react@19.3.0+react-native@0.88.1'. ========
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/@types/react/package.json' exists according to earlier cached lookups.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/@types/react/package.json' exists according to earlier cached lookups.
+======== Resolving module 'csstype' from '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/@types/react/index.d.ts'. ========
+Explicitly specified module resolution kind: 'Bundler'.
+Resolving in CJS mode with conditions 'import', 'types', 'react-native'.
+'paths' option is specified, looking for a pattern to match module name 'csstype'.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/@types/react/package.json' exists according to earlier cached lookups.
+Loading module 'csstype' from 'node_modules' folder, target file types: TypeScript, JavaScript, Declaration, JSON.
+Searching all ancestor node_modules directories for preferred extensions: TypeScript, Declaration.
+Directory '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/@types/react/node_modules' does not exist, skipping all lookups in it.
+Directory '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/@types/node_modules' does not exist, skipping all lookups in it.
+Found 'package.json' at '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/csstype/package.json'.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/csstype.ts' does not exist.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/csstype.tsx' does not exist.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/csstype.d.ts' does not exist.
+'package.json' does not have a 'typesVersions' field.
+'package.json' does not have a 'typings' field.
+'package.json' has 'types' field 'index.d.ts' that references '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/csstype/index.d.ts'.
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/csstype/index.d.ts' exists - use it as a name resolution result.
+'package.json' does not have a 'peerDependencies' field.
+Resolving real path for '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/csstype/index.d.ts', result '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/csstype/index.d.ts'.
+======== Module name 'csstype' was successfully resolved to '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/csstype/index.d.ts' with Package ID 'csstype/index.d.ts@3.2.4'. ========
+File '/home/escandon/Documents/tech/React(Mobile)/ServiceHub/node_modules/csstype/package.json' exists according to earlier cached lookups.

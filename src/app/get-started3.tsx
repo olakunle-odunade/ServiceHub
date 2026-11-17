@@ -1,95 +1,65 @@
+
 import BookingPreview from "@/assets/images/BookingPreview.svg"
 import { Ionicons } from "@expo/vector-icons"
 import { useRouter } from "expo-router"
-import { StyleSheet, Text, View } from "react-native"
+import { Text, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 import Colors from "../../constants/Colors"
 import CustomButton from "./components/ui/CustomButton"
 import CustomIcon from "./components/ui/CustomIcon"
 import OnboardingDots from "./components/ui/onboarding/OnboardingDots"
 
-
-
 const GetStarted3 = () => {
-
-
     const router = useRouter()
-    
+
     const skipHandler = () => {
         router.push("/signup")
-
     }
 
     const nextHandler = () => {
         router.push("/signup")
     }
-    
-
-
 
     return (
         <>
-         <View style={styles.background}>
-            <BookingPreview height="100%" width="100%"/>
-        </View>
-        <SafeAreaView style={styles.screen}>
-            <View>
-                <CustomButton buttonContainer={styles.buttonContainer} buttonText={styles.buttonText} onPress={skipHandler}>Skip</CustomButton> 
+            <View className="absolute top-0 right-0 bottom-[200px] left-0">
+                <BookingPreview height="100%" width="100%" />
             </View>
-            <View style={styles.container}>
-                <Text style={styles.title}>Book and Pay With Confidence</Text>
-                <Text style={styles.subheading}>Schedule arrival window that fit your day, track your artisan in real-time, and release payment securely only after the job is completed</Text>
-                <View style={styles.onboarding}>
-                    <OnboardingDots  currentIndex={2}/>
-                        <CustomIcon onPress={nextHandler}><Ionicons name="arrow-forward-circle" size={36} color={Colors.primaryDark}/></CustomIcon>
+
+            <SafeAreaView className="flex-1">
+                <View>
+                    <CustomButton
+                        buttonContainer="bg-transparent flex-end"
+                        buttonText='color-[Colors.primaryDark]'
+                        onPress={skipHandler}
+                    >
+                        Skip
+                    </CustomButton>
                 </View>
-            </View>
-        </SafeAreaView>
 
+                <View className="flex-1 justify-end pb-[50px]">
+                    <Text className="text-center text-2xl font-bold px-10">
+                        Book and Pay With Confidence
+                    </Text>
+
+                    <Text className="text-center text-base p-3.5">
+                        Schedule arrival window that fit your day, track your artisan in real-time, and release payment securely only after the job is completed
+                    </Text>
+
+                    <View className="flex-row justify-around mt-[50px]">
+                        <OnboardingDots currentIndex={2} />
+                        <CustomIcon onPress={nextHandler}>
+                            <Ionicons
+                                name="arrow-forward-circle"
+                                size={36}
+                                color={Colors.primaryDark}
+                            />
+                        </CustomIcon>
+                    </View>
+                </View>
+            </SafeAreaView>
         </>
-
     )
 }
 
 export default GetStarted3
-
-const styles = StyleSheet.create({
-    background: {
-        position: "absolute",
-        top: 0,
-        left:0,
-        right: 0,
-        bottom: 200
-    },
-    screen: {
-        flex: 1
-    },
-    buttonContainer: {
-        backgroundColor: "transparent",
-        alignSelf: "flex-end"
-    },
-    buttonText: {
-        color: Colors.primaryDark
-    },
-      container: {
-        flex: 1,
-        justifyContent: "flex-end",
-        paddingBottom: 50,
-    },
-     title: {
-        textAlign: "center",
-        fontSize: 24,
-        fontWeight: "bold",
-        paddingHorizontal: 40
-    },
-      subheading: {
-        textAlign: "center",
-         fontSize: 16,
-        padding: 14,
-    },
-        onboarding: {
-        flexDirection: "row",
-        justifyContent: "space-around",
-        marginTop: 50
-    }
-})

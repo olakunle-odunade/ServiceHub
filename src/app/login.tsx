@@ -1,136 +1,148 @@
-import AppleIcon from "@/assets/images/apple-icon.svg"
-import GoogleIcon from "@/assets/images/google-icon.svg"
-import { useRouter } from "expo-router"
-import { useState } from "react"
-import { StyleSheet, Text, TextInput, View } from "react-native"
-import { SafeAreaView } from "react-native-safe-area-context"
-import Colors from "../../constants/Colors"
-import { thisYear } from "../../utils/date"
-import CustomButton from "./components/ui/CustomButton"
-import CustomIcon from "./components/ui/CustomIcon"
-import Logo from "./components/ui/Logo"
 
+import AppleIcon from "@/assets/images/apple-icon.svg";
+import GoogleIcon from "@/assets/images/google-icon.svg";
 
+import { useRouter } from "expo-router";
+import { useState } from "react";
+import { Text, TextInput, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
+import { thisYear } from "../../utils/date";
+import CustomButton from "./components/ui/CustomButton";
+import CustomIcon from "./components/ui/CustomIcon";
+import Logo from "./components/ui/Logo";
 
-export default function Login(){
+export default function Login() {
+  const [password, setPassword] = useState("");
+  const [email, setEmail] = useState("");
 
-    const [password, setPassword] = useState("")
+  const router = useRouter();
 
+  const handleChange = (enteredText: string) => {
+    setPassword(enteredText);
+  };
 
+  const googleLogin = () => {
+    return;
+  };
 
-    const router = useRouter()
+  const appleLogin = () => {
+    return;
+  };
 
-    const handleChange = (enteredText : string) => {
-        setPassword(enteredText)
-    }
+  const forgotPassword = () => {
+    return;
+  };
 
-    const googleLogin = () => {
-        return;
-    }
+  const logoHandler = () => {
+    router.push("/");
+  };
 
-    const appleLogin = () => {
-        return;
-    }
-    const forgotPassword = () => {
-        return
-    }
+  const loginHandler = () => {
+    router.push("/login");
+  };
 
-    const logoHandler = () => {
-        router.push("/")
-    }
+  const signupHandler = () => {
+    router.push("/signup");
+  };
 
-     const loginHandler= () => {
-        router.push("/login")
-    }
-    const signupHandler = () => {
-        router.push("/signup")
-    }
+  return (
+    <SafeAreaView className="flex-1 bg-[#F8FAF9] px-5 py-8">
+      <View className="flex-1 justify-center">
 
+        {/* Logo and heading */}
+        <View className="mb-12 items-center">
+          <Logo
+            onPress={logoHandler}
+            style={{ height: 50, width: 50 }}
+          />
 
-    return (
-        <SafeAreaView style={styles.background}>
-            <View>
-                <View style={styles.logoContainer}><Logo onPress={logoHandler} style={styles.logo}/><Text style={styles.logoText}>Welcome Back</Text></View>
-                    <TextInput style={styles.input} keyboardType="email-address" placeholder="Email address"/>
-                    <TextInput placeholder="Password" onChangeText={handleChange} style={styles.input} value={password} autoCorrect={false} autoCapitalize="none" />
-            
-                <CustomButton buttonText={styles.signUpText} buttonContainer={styles.signUpContainer} onPress={loginHandler}>Login</CustomButton>
+          <Text className="mt-3 text-2xl italic text-[#17221F]">
+            Welcome Back
+          </Text>
+        </View>
 
-                <CustomButton buttonContainer={styles.forgotPassword} buttonText={styles.forgotPasswordText} onPress={forgotPassword}>Forgot Password?</CustomButton>
-                <CustomIcon iconContainer={styles.signUpContainer}><GoogleIcon height={20} width={20}/><Text> Continue with Google</Text></CustomIcon>
-                <CustomIcon iconContainer={styles.signUpContainer}><AppleIcon height={20} width={20}/><Text>Continue With Apple</Text></CustomIcon>
-                <View style={styles.signUpContainer2}><Text>Don't have an account?</Text><CustomButton buttonContainer={styles.signupButton} buttonText={styles.signupText} onPress={signupHandler}>Sign Up </CustomButton></View>
+        {/* Email input */}
+        <TextInput
+          className="mb-4 rounded-lg border border-gray-300 p-[10px] text-[#17221F]"
+          keyboardType="email-address"
+          placeholder="Email address"
+          value={email}
+          onChangeText={setEmail}
+          autoCorrect={false}
+          autoCapitalize="none"
+        />
 
-                <Text style={styles.footer}>ServiceHub &copy; {thisYear()}</Text>
-            </View>
+        {/* Password input */}
+        <TextInput
+          className="mb-4 rounded-lg border border-gray-300 p-[10px] text-[#17221F]"
+          placeholder="Password"
+          secureTextEntry
+          onChangeText={handleChange}
+          value={password}
+          autoCorrect={false}
+          autoCapitalize="none"
+        />
 
-           
-        </SafeAreaView>
-    )
+        {/* Login button */}
+        <CustomButton
+          buttonContainer="mb-3 rounded-lg bg-[#0F7660]"
+          buttonText="text-center font-semibold text-white"
+          onPress={loginHandler}
+        >
+          Login
+        </CustomButton>
+
+        {/* Forgot password */}
+        <CustomButton
+          buttonContainer="mb-5 bg-transparent"
+          buttonText="text-center text-[#0F7660]"
+          onPress={forgotPassword}
+        >
+          Forgot Password?
+        </CustomButton>
+
+        {/* Google login */}
+        <CustomIcon
+          iconContainer="mb-3 flex-row items-center justify-center rounded-lg border border-gray-300 bg-[#E6F4EF] p-[10px]"
+        >
+          <GoogleIcon height={20} width={20} />
+          <Text className="ml-2 text-[#17221F]">
+            Continue with Google
+          </Text>
+        </CustomIcon>
+
+        {/* Apple login */}
+        <CustomIcon
+          iconContainer="mb-3 flex-row items-center justify-center rounded-lg border border-gray-300 bg-[#E6F4EF] p-[10px]"
+        >
+          <AppleIcon height={20} width={20} />
+          <Text className="ml-2 text-[#17221F]">
+            Continue with Apple
+          </Text>
+        </CustomIcon>
+
+        {/* Signup */}
+        <View className="mt-5 flex-row items-center justify-center">
+          <Text className="text-[#17221F]">
+            Don't have an account?
+          </Text>
+
+          <CustomButton
+            buttonContainer="bg-transparent p-2"
+            buttonText="text-[#0F7660] font-semibold"
+            onPress={signupHandler}
+          >
+            Sign Up
+          </CustomButton>
+        </View>
+
+        {/* Footer */}
+        <Text className="mt-16 text-center text-gray-500">
+          ServiceHub © {thisYear()}
+        </Text>
+
+      </View>
+    </SafeAreaView>
+  );
 }
-
-const styles = StyleSheet.create({
-     background: {
-        flex: 1,
-        padding: 20,
-        paddingVertical: 100
-
-    },
-  
-    logoContainer: {
-        alignItems: "center",
-        marginBottom: 50
-    },
-    logo: {
-        height: 50,
-        width: 50,
-    },
-    logoText: {
-        fontSize: 24,
-        fontStyle: "italic"
-    },
-
-    input: {    
-        borderWidth: 0.5,
-        padding: 10,
-        borderRadius: 8,
-        marginBottom: 15
-    },
-    forgotPassword : {
-        backgroundColor: "transparent",
-    },
-    forgotPasswordText: {
-        color: Colors.primary,
-        textAlign: "center"
-    },
-    signUpContainer: {
-         backgroundColor: Colors.successLight,
-        borderRadius: 8,
-        padding: 10,
-        borderWidth: 0.5,
-        marginBottom: 10,
-
-    },
-    signUpText: {
-        color: Colors.textDark,
-        textAlign: "center",
-      
-    },
-    signUpContainer2: {
-        flexDirection:"row",
-        justifyContent:"center",
-        alignItems:"center"
-
-    },
-    signupButton: {
-        backgroundColor: "transparent"
-    },
-    signupText: {
-        color: Colors.primary
-    },
-    footer: {
-        marginVertical: 100,
-        textAlign: "center"
-    }
-})

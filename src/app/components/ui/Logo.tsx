@@ -1,38 +1,32 @@
-import { type ReactNode } from "react"
-import { Image, Pressable, StyleSheet, Text } from "react-native"
-import Colors from "../../../../constants/Colors"
+import { type ReactNode } from "react";
+import { Image, Pressable, Text, type ImageStyle, type StyleProp } from "react-native";
+import Colors from "../../../../constants/Colors";
 
 interface PropType {
-    style? : {},
-    children? : ReactNode,
-    onPress? : () => void
-
+  style?: StyleProp<ImageStyle>;
+  children?: ReactNode;
+  onPress?: () => void;
 }
 
-const Logo: React.FC<PropType> = ({style, children, onPress}) => {
-    return (
-            <Pressable style={styles.container} onPress={onPress}>
-                <Image style={style} source={require("@/assets/images/logo.png")} />
-                <Text style={styles.text}>{children}</Text>
-            </Pressable>
+const Logo: React.FC<PropType> = ({ style, children, onPress }) => {
+  return (
+    <Pressable
+      className="my-[15px] flex-row items-center gap-[5px]"
+      onPress={onPress}
+    >
+      <Image
+        className=""
+        style={style}
+        source={require("@/assets/images/logo.png")}
+      />
+      <Text
+        className="text-[18px] font-bold"
+        style={{ color: Colors.primaryDark }}
+      >
+        {children}
+      </Text>
+    </Pressable>
+  );
+};
 
-       
-    )
-}
-
-export default Logo
-
-const styles = StyleSheet.create({
-    container: {
-        flexDirection: "row",
-        gap: 5,
-        alignItems: "center",
-        marginVertical: 15,
-
-    },
-    text: {
-        fontSize: 18,
-        fontWeight: "bold",
-        color: Colors.primaryDark
-    }
-})
+export default Logo;
