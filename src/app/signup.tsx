@@ -3,13 +3,12 @@ import AppleIcon from "@/assets/images/apple-icon.svg";
 import GoogleIcon from "@/assets/images/google-icon.svg";
 
 import { useRouter } from "expo-router";
-import { Text, TextInput, View } from "react-native";
+import { Image, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { thisYear } from "../../utils/date";
 import CustomButton from "./components/ui/CustomButton";
 import CustomIcon from "./components/ui/CustomIcon";
-import Logo from "./components/ui/Logo";
 
 const Signup = () => {
   const router = useRouter();
@@ -32,10 +31,9 @@ const Signup = () => {
 
         {/* Logo and heading */}
         <View className="mb-10 items-center">
-          <Logo
-            style={{ height: 50, width: 50 }}
-            onPress={logoHandler}
-          />
+          <CustomIcon onPress={logoHandler}>
+            <Image style={{ height: 50, width: 50 }} source={require("@/assets/images/logo.png")}/>
+          </CustomIcon>
 
           <Text className="mt-3 text-2xl italic text-[#17221F]">
             Create Account
@@ -77,8 +75,8 @@ const Signup = () => {
 
         {/* Signup button */}
         <CustomButton
-          buttonContainer="mt-5 mb-3 rounded-lg bg-[#0F7660]"
-          buttonText="text-center font-semibold text-white"
+          buttonContainer="mt-5 p-[10px] mb-3 rounded-lg bg-[#0F7660]"
+          buttonText="text-center text-[16px] text-white"
           onPress={signUpHandler}
         >
           Sign Up
@@ -87,21 +85,21 @@ const Signup = () => {
         {/* Social signup */}
         <View className="mt-3 gap-3">
           <CustomIcon
-            iconContainer="flex-row items-center justify-center rounded-lg border border-gray-300 bg-[#E6F4EF] p-[10px]"
+            iconContainer="rounded-lg border border-gray-300 bg-[#E6F4EF] p-[10px]"
           >
             <GoogleIcon height={20} width={20} />
 
-            <Text className="ml-2 text-[#17221F]">
+            <Text className="text-[16px] text-black">
               Continue with Google
             </Text>
           </CustomIcon>
 
           <CustomIcon
-            iconContainer="flex-row items-center justify-center rounded-lg border border-gray-300 bg-[#E6F4EF] p-[10px]"
+            iconContainer="rounded-lg border border-gray-300 bg-[#E6F4EF] p-[10px]"
           >
             <AppleIcon height={20} width={20} />
 
-            <Text className="ml-2 text-[#17221F]">
+            <Text className="text-[16px] text-black">
               Continue with Apple
             </Text>
           </CustomIcon>
@@ -109,7 +107,7 @@ const Signup = () => {
 
         {/* Login navigation */}
         <View className="mt-6 flex-row items-center justify-center">
-          <Text className="text-[#17221F]">
+          <Text className="text-black">
             Already have an account?
           </Text>
 

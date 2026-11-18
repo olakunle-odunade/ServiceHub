@@ -4,17 +4,18 @@ import GoogleIcon from "@/assets/images/google-icon.svg";
 
 import { useRouter } from "expo-router";
 import { useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import { Image, Pressable, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { Ionicons } from "@expo/vector-icons";
 import { thisYear } from "../../utils/date";
 import CustomButton from "./components/ui/CustomButton";
 import CustomIcon from "./components/ui/CustomIcon";
-import Logo from "./components/ui/Logo";
 
 export default function Login() {
   const [password, setPassword] = useState("");
   const [email, setEmail] = useState("");
+  const [showPassword , setShowPassword] = useState<boolean>(false)
 
   const router = useRouter();
 
@@ -39,7 +40,7 @@ export default function Login() {
   };
 
   const loginHandler = () => {
-    router.push("/login");
+    return
   };
 
   const signupHandler = () => {
@@ -52,11 +53,10 @@ export default function Login() {
 
         {/* Logo and heading */}
         <View className="mb-12 items-center">
-          <Logo
-            onPress={logoHandler}
-            style={{ height: 50, width: 50 }}
-          />
-
+         <CustomIcon onPress={logoHandler}>
+          <Image style={{ height: 50, width: 50 }} source={require("@/assets/images/logo.png")}/>
+         </CustomIcon>
+         
           <Text className="mt-3 text-2xl italic text-[#17221F]">
             Welcome Back
           </Text>
@@ -74,20 +74,25 @@ export default function Login() {
         />
 
         {/* Password input */}
-        <TextInput
-          className="mb-4 rounded-lg border border-gray-300 p-[10px] text-[#17221F]"
+        <View className="mb-4 relative justify-center">
+          <TextInput
+          className="rounded-lg border border-gray-300 p-[10px] pr-12 text-[#17221F]"
           placeholder="Password"
-          secureTextEntry
+          secureTextEntry={!showPassword}
           onChangeText={handleChange}
           value={password}
           autoCorrect={false}
           autoCapitalize="none"
         />
+        <Pressable className="absolute right-3 justify-center"  onPress={() => setShowPassword(prev => !prev )}><Ionicons name={showPassword? "eye-off-outline" : "eye-outline"}/></Pressable>
 
+
+        </View>
+        
         {/* Login button */}
         <CustomButton
-          buttonContainer="mb-3 rounded-lg bg-[#0F7660]"
-          buttonText="text-center font-semibold text-white"
+          buttonContainer="mb-3 p-[10px] rounded-lg bg-[#0F7660]"
+          buttonText="text-center text-[16px] text-white"
           onPress={loginHandler}
         >
           Login
@@ -104,20 +109,21 @@ export default function Login() {
 
         {/* Google login */}
         <CustomIcon
-          iconContainer="mb-3 flex-row items-center justify-center rounded-lg border border-gray-300 bg-[#E6F4EF] p-[10px]"
+          iconContainer="mb-3 rounded-lg border border-gray-300 bg-[#E6F4EF] p-[10px]"
         >
           <GoogleIcon height={20} width={20} />
-          <Text className="ml-2 text-[#17221F]">
+          <Text className="text-[16px] text-black">
             Continue with Google
           </Text>
         </CustomIcon>
 
         {/* Apple login */}
         <CustomIcon
-          iconContainer="mb-3 flex-row items-center justify-center rounded-lg border border-gray-300 bg-[#E6F4EF] p-[10px]"
+          iconContainer="mb-3 rounded-lg border border-gray-300 bg-[#E6F4EF] p-[10px]"
+          onPress={appleLogin}
         >
           <AppleIcon height={20} width={20} />
-          <Text className="ml-2 text-[#17221F]">
+          <Text className="text-[16px] text-black">
             Continue with Apple
           </Text>
         </CustomIcon>

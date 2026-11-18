@@ -31,8 +31,8 @@ const GetStarted1 = () => {
       <SafeAreaView className="flex-1">
         <View>
           <CustomButton
-            buttonContainer='bg-transparent flex-end'  
-            buttonText="color-[Colors.primaryDark]"
+            buttonContainer='text-[14px] bg-transparent items-end p-[10px]'  
+            buttonText="text-black"
             onPress={skipHandler}
           >
             Skip
@@ -42,17 +42,17 @@ const GetStarted1 = () => {
         <View className="flex-1 justify-end pb-[50px]">
           <View>
             <View>
-              <Text className="px-[40px] text-center text-[24px] font-bold">
+              <Text className="text-center text-[26px] font-semibold text-black">
                 Discover Nearby Services
               </Text>
 
-              <Text className="p-[14px] text-center text-[16px]">
+              <Text className="text-center text-[16px] mt-5 mx-10 mb-10 text-black">
                 Find Vetted local artisans, cleaners, plumbers, and technicians
                 ready to assist within miutes right in your neighbourhood.
               </Text>
             </View>
 
-            <View className="mt-[50px] flex-row justify-around">
+            <View className="mt-[30px] flex-row justify-around">
               <OnboardingDots currentIndex={0} />
 
               <CustomIcon onPress={nextHandler}>

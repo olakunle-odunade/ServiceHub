@@ -2,8 +2,7 @@
 import CustomButton from "@/app/components/ui/CustomButton";
 import WelcomePreview from "@/assets/images/WelcomePreview.svg";
 import { useRouter } from "expo-router";
-import { Image, Text, View } from "react-native";
-import Colors from "../../constants/Colors";
+import { Text, View } from "react-native";
 
 const Index = () => {
   const router = useRouter();
@@ -18,15 +17,7 @@ const Index = () => {
 
   return (
     <View
-      className="flex-1 justify-end pb-[100px]"
-      style={{ backgroundColor: Colors.background }}
-    >
-      <Image
-        source={require("@/assets/images/WelcomeBackground.jpg")}
-        className="absolute inset-0 h-full w-full"
-        resizeMode="cover"
-      />
-
+      className="flex-1 justify-end">
       <View
         pointerEvents="none"
         className="absolute top-0 right-0 bottom-[200px] left-0"
@@ -34,34 +25,28 @@ const Index = () => {
         <WelcomePreview height="100%" width="100%" />
       </View>
 
-      <Text
-        className="text-center text-[24px] font-bold"
-        style={{ color: Colors.textDark }}
-      >
+      <Text className="text-center text-[26px] font-semibold text-black">
         Welcome to ServiceHub
       </Text>
 
-      <Text
-        className="p-[14px] text-center text-[16px]"
-        style={{ color: Colors.textDark }}
-      >
+      <Text className="text-center text-[16px] mt-5 mx-10 mb-10 text-black" >
         Find trusted professionals for your everyday needs. Quality services,
         right at your fingertips.
       </Text>
 
       <CustomButton
-        buttonContainer="mx-auto"
+        buttonContainer="h-10 items-center justify-center mb-5 w-56 mx-auto"
         onPress={getStartedHandler}
       >
         Get Started
       </CustomButton>
 
-      <View className="flex-row items-center justify-center">
+      <View className="flex-row items-center justify-center mb-20">
         <Text>Already have an account?</Text>
 
         <CustomButton
           buttonContainer="bg-transparent"
-          buttonText={`text-[${Colors.primary}]`}
+          buttonText="text-[#0F7660]"
           onPress={loginHandler}
         >
           Sign In

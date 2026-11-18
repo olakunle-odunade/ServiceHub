@@ -29,8 +29,8 @@ const GetStarted2 = () => {
             <SafeAreaView className="flex-1">
                 <View>
                     <CustomButton
-                        buttonContainer="bg-transparent flex-end"       
-                        buttonText="color-[Colors.primaryDark]"
+                        buttonContainer="text-[14px] bg-transparent items-end p-[10px]"       
+                        buttonText="text-black"
                         onPress={skipHandler}
                     >
                         Skip
@@ -38,15 +38,15 @@ const GetStarted2 = () => {
                 </View>
 
                 <View className="flex-1 justify-end pb-[50px]">
-                    <Text className="text-center text-2xl font-bold px-10">
-                        Choose Vetted and Rated Professionals
+                    <Text className="text-center text-[26px] font-semibold text-black">
+                        Choose Rated Professionals
                     </Text>
 
-                    <Text className="text-center text-base p-3.5">
+                    <Text className="text-center text-[16px] mt-5 mx-10 mb-10 text-black">
                         Browse authentic customer ratings, real before and after work portfolios, transparent fixed pricing, and verified background credentials
                     </Text>
 
-                    <View className="flex-row justify-around mt-[50px]">
+                    <View className="flex-row justify-around mt-[30px]">
                         <OnboardingDots currentIndex={1} />
 
                         <CustomIcon onPress={nextHandler}>
