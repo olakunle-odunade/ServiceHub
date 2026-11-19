@@ -32,7 +32,7 @@ export default function Login() {
   };
 
   const forgotPassword = () => {
-    return;
+    router.push("/forgotPassword")
   };
 
   const logoHandler = () => {
@@ -48,7 +48,7 @@ export default function Login() {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAF9] px-5 py-8">
+    <SafeAreaView className="flex-1 bg-[#f2f2f2] px-5 py-8">
       <View className="flex-1 justify-center">
 
         {/* Logo and heading */}
@@ -67,6 +67,7 @@ export default function Login() {
           className="mb-4 rounded-lg border border-gray-300 p-[10px] text-[#17221F]"
           keyboardType="email-address"
           placeholder="Email address"
+          placeholderTextColor="#9CA3AF"
           value={email}
           onChangeText={setEmail}
           autoCorrect={false}
@@ -78,6 +79,7 @@ export default function Login() {
           <TextInput
           className="rounded-lg border border-gray-300 p-[10px] pr-12 text-[#17221F]"
           placeholder="Password"
+          placeholderTextColor="#9CA3AF"
           secureTextEntry={!showPassword}
           onChangeText={handleChange}
           value={password}

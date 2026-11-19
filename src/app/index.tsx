@@ -17,7 +17,7 @@ const Index = () => {
 
   return (
     <View
-      className="flex-1 justify-end">
+      className="flex-1 justify-end ">
       <View
         pointerEvents="none"
         className="absolute top-0 right-0 bottom-[200px] left-0"
@@ -29,7 +29,7 @@ const Index = () => {
         Welcome to ServiceHub
       </Text>
 
-      <Text className="text-center text-[16px] mt-5 mx-10 mb-10 text-black" >
+      <Text className="text-center text-[16px] mt-5 mx-10 mb-10 text-gray-600" >
         Find trusted professionals for your everyday needs. Quality services,
         right at your fingertips.
       </Text>

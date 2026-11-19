@@ -26,7 +26,7 @@ const Signup = () => {
   };
 
   return (
-    <SafeAreaView className="flex-1 bg-[#F8FAF9] px-5 py-8">
+    <SafeAreaView className="flex-1 px-5 py-8">
       <View className="flex-1 justify-center">
 
         {/* Logo and heading */}
