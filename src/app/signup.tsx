@@ -1,25 +1,37 @@
 
 import AppleIcon from "@/assets/images/apple-icon.svg";
 import GoogleIcon from "@/assets/images/google-icon.svg";
-
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Image } from "expo-image";
 import { useRouter } from "expo-router";
-import { Image, Text, TextInput, View } from "react-native";
+import { useForm } from "react-hook-form";
+import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
+import { logo } from "../../constants/images";
 import { thisYear } from "../../utils/date";
-import CustomButton from "./components/ui/CustomButton";
-import CustomIcon from "./components/ui/CustomIcon";
+import { signUpSchema, type signUpFormDataType } from "../../utils/validation/signUpSchema";
+import CustomButton from "./components/ui/buttons/customButton";
+import CustomIcon from "./components/ui/buttons/customIcon";
+import FormInput from "./components/ui/form/formInput";
+import PasswordInput from "./components/ui/form/passwordInputs";
 
 const Signup = () => {
   const router = useRouter();
+
+  const {control, handleSubmit, formState: {errors}} = useForm<signUpFormDataType>({
+    resolver: zodResolver(signUpSchema)
+  })
+
+   const signUpHandler = (data: signUpFormDataType) => {
+      console.log(data)
+  };
+
 
   const logoHandler = () => {
     router.push("/");
   };
 
-  const signUpHandler = () => {
-    return;
-  };
+ 
 
   const loginHandler = () => {
     router.push("/login");
@@ -30,9 +42,10 @@ const Signup = () => {
       <View className="flex-1 justify-center">
 
         {/* Logo and heading */}
+
         <View className="mb-10 items-center">
           <CustomIcon onPress={logoHandler}>
-            <Image style={{ height: 50, width: 50 }} source={require("@/assets/images/logo.png")}/>
+            <Image style={{ height: 50, width: 50 }} source={logo}/>
           </CustomIcon>
 
           <Text className="mt-3 text-2xl italic text-[#17221F]">
@@ -41,51 +54,61 @@ const Signup = () => {
         </View>
 
         {/* Signup form */}
+        
         <View className="gap-4">
-          <TextInput
-            className="rounded-lg border border-gray-300 p-[10px] text-[#17221F]"
+
+          {/* username input controller */}
+          <FormInput 
+            name="username"
+            control={control}
             placeholder="Username"
-            placeholderTextColor="#9CA3AF"
-            autoCapitalize="none"
           />
 
-          <TextInput
-            className="rounded-lg border border-gray-300 p-[10px] text-[#17221F]"
+
+          {/* email input conroller */}
+
+          <FormInput 
+            name="email"
+            control={control}
             placeholder="Email"
-            placeholderTextColor="#9CA3AF"
             keyboardType="email-address"
-            autoCapitalize="none"
-            autoCorrect={false}
+
+          />
+    
+          {/* password input controller */}
+
+          <PasswordInput 
+          name="password"
+          placeHolder="password"
+          control={control}
           />
 
-          <TextInput
-            className="rounded-lg border border-gray-300 p-[10px] text-[#17221F]"
-            placeholder="Password"
-            placeholderTextColor="#9CA3AF"
-            secureTextEntry
+          {/* confirmPassword input controller */}
+            <PasswordInput 
+          name="confirmPassword"
+          placeHolder="confirm password"
+          control={control}
           />
 
-          <TextInput
-            className="rounded-lg border border-gray-300 p-[10px] text-[#17221F]"
-            placeholder="Confirm Password"
-            placeholderTextColor="#9CA3AF"
-            secureTextEntry
-          />
-        </View>
-
+      
         {/* Signup button */}
+
         <CustomButton
-          buttonContainer="mt-5 p-[10px] mb-3 rounded-lg bg-[#0F7660]"
+          buttonContainer="mt-1 p-[10px] mb-3 rounded-lg bg-[#0F7660]"
           buttonText="text-center text-[16px] text-white"
-          onPress={signUpHandler}
+          onPress={handleSubmit(signUpHandler)}
         >
           Sign Up
         </CustomButton>
 
-        {/* Social signup */}
+        {/* Signup Alternatives */}
+        
         <View className="mt-3 gap-3">
+
+          {/* Google SignUp */}
+
           <CustomIcon
-            iconContainer="rounded-lg border border-gray-300 bg-[#E6F4EF] p-[10px]"
+            iconContainer="rounded-lg border border-gray-300 bg-[#DDF3EA] p-[10px]"
           >
             <GoogleIcon height={20} width={20} />
 
@@ -94,8 +117,11 @@ const Signup = () => {
             </Text>
           </CustomIcon>
 
+
+            {/* Apple signup */}
+
           <CustomIcon
-            iconContainer="rounded-lg border border-gray-300 bg-[#E6F4EF] p-[10px]"
+            iconContainer="rounded-lg border border-gray-300 bg-[#DDF3EA] p-[10px]"
           >
             <AppleIcon height={20} width={20} />
 
@@ -125,6 +151,7 @@ const Signup = () => {
           ServiceHub © {thisYear()}
         </Text>
 
+      </View>
       </View>
     </SafeAreaView>
   );

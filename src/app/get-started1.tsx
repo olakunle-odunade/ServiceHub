@@ -1,17 +1,29 @@
 import LocationPreview from "@/assets/images/LocationPreview.svg";
 import { Ionicons } from "@expo/vector-icons";
 import { useNavigation, useRouter } from "expo-router";
-import { Text, View } from "react-native";
+import { useLayoutEffect } from "react";
+import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Colors from "../../constants/Colors";
-import CustomIcon from "./components/ui/CustomIcon";
-import OnboardingDots from "./components/ui/onboarding/OnboardingDots";
+import Colors from "../../constants/colors";
+import CustomIcon from "./components/ui/buttons/customIcon";
+import OnboardingDots from "./components/ui/onboarding/onboardingDots";
 
 
 const GetStarted1 = () => {
   const router = useRouter();
   const navigation = useNavigation()
 
+
+  const skipHandler = () => {
+    router.push("/signup")
+  }
+
+   useLayoutEffect(() => {
+       navigation.setOptions( {
+         headerRight: () => ( <Pressable className="mx-[10px]" onPress={skipHandler}><Text>Skip</Text></Pressable>
+     )
+       })
+     }, [navigation])
 
 
   const nextHandler = () => {
@@ -34,11 +46,11 @@ const GetStarted1 = () => {
         <View className="flex-1 justify-end pb-[50px] ">
           <View>
             <View>
-              <Text className="text-center text-[26px] font-semibold text-black">
+              <Text style={{color: Colors.textDark}} className="text-center text-[26px] font-semibold ">
                 Discover Nearby Services
               </Text>
 
-              <Text className="text-center text-[16px] mt-5 mx-10 mb-10 text-black">
+              <Text style={{color: Colors.textSecondary}} className="text-center text-[16px] mt-5 mx-10 mb-10">
                 Find Vetted local artisans, cleaners, plumbers, and technicians
                 ready to assist within miutes right in your neighbourhood.
               </Text>

@@ -4,3 +4,4 @@ export const lightHeader = {
   title: "",
   headerShadowVisible: false,
 };
+

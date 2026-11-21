@@ -1,5 +1,5 @@
 import { StyleSheet, View } from "react-native"
-import AnimatedDot from "./AnimatedDot"
+import AnimatedDot from "./animatedDot"
 
 
 

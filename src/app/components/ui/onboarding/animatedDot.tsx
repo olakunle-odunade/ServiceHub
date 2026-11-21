@@ -1,7 +1,7 @@
 import { useEffect } from "react"
 import { StyleSheet } from "react-native"
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated"
-import Colors from "../../../../../constants/Colors"
+import Colors from "../../../../../constants/colors"
 
 interface propsType{
     active: boolean

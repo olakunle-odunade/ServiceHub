@@ -1,11 +1,15 @@
 
-import CustomButton from "@/app/components/ui/CustomButton";
+import CustomButton from "@/app/components/ui/buttons/customButton";
 import WelcomePreview from "@/assets/images/WelcomePreview.svg";
 import { useRouter } from "expo-router";
 import { Text, View } from "react-native";
+import Colors from "../../constants/colors";
 
 const Index = () => {
+
   const router = useRouter();
+  
+
 
   const getStartedHandler = () => {
     router.push("/get-started1");
@@ -14,6 +18,7 @@ const Index = () => {
   const loginHandler = () => {
     router.push("/login");
   };
+
 
   return (
     <View
@@ -25,11 +30,11 @@ const Index = () => {
         <WelcomePreview height="100%" width="100%" />
       </View>
 
-      <Text className="text-center text-[26px] font-semibold text-black">
+      <Text style={{color: Colors.textDark}} className="text-center text-[26px] font-semibold ">
         Welcome to ServiceHub
       </Text>
 
-      <Text className="text-center text-[16px] mt-5 mx-10 mb-10 text-gray-600" >
+      <Text style={{color: Colors.textSecondary}} className="text-center text-[16px] mt-5 mx-10 mb-10 " >
         Find trusted professionals for your everyday needs. Quality services,
         right at your fingertips.
       </Text>

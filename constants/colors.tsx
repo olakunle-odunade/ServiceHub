@@ -3,21 +3,23 @@ const Colors = {
   primary: "#0F7660",
   primaryDark: "#145C4A",
   primaryLight: "#3FAF8F",
-
-  // Green backgrounds
-  mint: "#DDF3EA",
-  paleMint: "#EFF9F5",
-
-  // App
   background: "#d1ecdf",
+
+
+  // Lighter shinny Green backgrounds
+  mint: "#DDF3EA",
+
+
+  //White & Light Grey
   surface: "#FFFFFF",
+  lighGrey : "#f2f2f2",
 
   // Text
   textWhite: "#ffff",
   textDark: "#17221F",
   textSecondary: "#60716B",
   textMuted: "#94A39D",
-
+  
   // UI
   border: "#E2EAE6",
 

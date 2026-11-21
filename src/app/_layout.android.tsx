@@ -8,6 +8,7 @@ export default function Layout() {
     <Stack
       screenOptions={{
         detachPreviousScreen: false,
+        animation:"none"
       }}
     >
       <Stack.Screen name="index" options={{ headerShown: false }} />
