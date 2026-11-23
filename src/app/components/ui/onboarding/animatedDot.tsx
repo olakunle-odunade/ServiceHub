@@ -21,7 +21,6 @@ export default function AnimatedDot({active} : propsType){
 
     const animatedStyle = useAnimatedStyle(() => ({
         width : withSpring(width.value, {
-            mass: 1,
             damping : 10, 
             stiffness: 100
         }

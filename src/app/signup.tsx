@@ -19,7 +19,13 @@ const Signup = () => {
   const router = useRouter();
 
   const {control, handleSubmit, formState: {errors}} = useForm<signUpFormDataType>({
-    resolver: zodResolver(signUpSchema)
+    resolver: zodResolver(signUpSchema),
+     defaultValues: {
+    username: "",
+    email: "",
+    password: "",
+    confirmPassword: "",
+  }
   })
 
    const signUpHandler = (data: signUpFormDataType) => {
@@ -31,7 +37,6 @@ const Signup = () => {
     router.push("/");
   };
 
- 
 
   const loginHandler = () => {
     router.push("/login");
@@ -79,14 +84,14 @@ const Signup = () => {
 
           <PasswordInput 
           name="password"
-          placeHolder="password"
+          placeholder="Password"
           control={control}
           />
 
           {/* confirmPassword input controller */}
             <PasswordInput 
           name="confirmPassword"
-          placeHolder="confirm password"
+          placeholder="Confirm Password"
           control={control}
           />
 

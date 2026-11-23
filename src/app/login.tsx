@@ -4,27 +4,31 @@ import GoogleIcon from "@/assets/images/google-icon.svg";
 
 import { Image } from "expo-image";
 import { useRouter } from "expo-router";
-import { useState } from "react";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Ionicons } from "@expo/vector-icons";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 import { logo } from "../../constants/images";
 import { thisYear } from "../../utils/date";
+import LoginSchama, { loginFormDataType } from "../../utils/validation/loginSchema";
 import CustomButton from "./components/ui/buttons/customButton";
 import CustomIcon from "./components/ui/buttons/customIcon";
+import FormInput from "./components/ui/form/formInput";
+import PasswordInput from "./components/ui/form/passwordInputs";
+
 
 export default function Login() {
-  const [password, setPassword] = useState("");
-  const [email, setEmail] = useState("");
-  const [showPassword , setShowPassword] = useState<boolean>(false)
+
 
   const router = useRouter();
 
+  const {control,handleSubmit, formState: {errors}} = useForm<loginFormDataType>({
+    resolver: zodResolver(LoginSchama),
+    defaultValues: {identifier: "", password: "" }
+  })
 
-  const handleChange = (enteredText: string) => {
-    setPassword(enteredText);
-  };
+
 
   const googleLogin = () => {
     return;
@@ -66,31 +70,21 @@ export default function Login() {
         </View>
 
         {/* Email input */}
-        <TextInput
-          className="mb-4 rounded-lg border border-gray-300 p-[10px] text-[#17221F]"
-          keyboardType="email-address"
-          placeholder="Email address"
-          placeholderTextColor="#9CA3AF"
-          value={email}
-          onChangeText={setEmail}
-          autoCorrect={false}
-          autoCapitalize="none"
-        />
-
+        <View className="mb-4 relative justify-center">
+          <FormInput 
+          control={control}
+          name="identifier"
+          placeholder="Username or Email"
+          />
+        </View>
+      
         {/* Password input */}
         <View className="mb-4 relative justify-center">
-          <TextInput
-          className="rounded-lg border border-gray-300 p-[10px] pr-10 text-[#17221F]"
+         <PasswordInput 
+          control={control}
+          name="password"
           placeholder="Password"
-          placeholderTextColor="#9CA3AF"
-          secureTextEntry={!showPassword}
-          onChangeText={handleChange}
-          value={password}
-          autoCorrect={false}
-          autoCapitalize="none"
         />
-        <Pressable className="absolute right-3 justify-center"  onPress={() => setShowPassword(prev => !prev )}><Ionicons size={18} name={showPassword? "eye-off-outline" : "eye-outline"}/></Pressable>
-
 
         </View>
         
@@ -98,7 +92,7 @@ export default function Login() {
         <CustomButton
           buttonContainer="mb-3 p-[10px] rounded-lg bg-[#0F7660]"
           buttonText="text-center text-[16px] text-white"
-          onPress={loginHandler}
+          onPress={handleSubmit(loginHandler)}
         >
           Login
         </CustomButton>
