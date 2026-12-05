@@ -1,12 +1,15 @@
 
 import AppleIcon from "@/assets/images/apple-icon.svg";
 import GoogleIcon from "@/assets/images/google-icon.svg";
+import { Ionicons } from "@expo/vector-icons";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Image } from "expo-image";
-import { useRouter } from "expo-router";
+import { useNavigation, useRouter } from "expo-router";
+import { useLayoutEffect } from "react";
 import { useForm } from "react-hook-form";
-import { Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Colors from "../../constants/colors";
 import { logo } from "../../constants/images";
 import { thisYear } from "../../utils/date";
 import { signUpSchema, type signUpFormDataType } from "../../utils/validation/signUpSchema";
@@ -16,11 +19,18 @@ import FormInput from "./components/ui/form/formInput";
 import PasswordInput from "./components/ui/form/passwordInputs";
 
 const Signup = () => {
-  const router = useRouter();
+    const router = useRouter();
+    const navigation = useNavigation()
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerLeft: () => <Pressable onPress={() => router.push("/")}><Ionicons name="arrow-back" size={28} color={Colors.primaryDark}/></Pressable>
+    })
+  })
 
   const {control, handleSubmit, formState: {errors}} = useForm<signUpFormDataType>({
     resolver: zodResolver(signUpSchema),
-     defaultValues: {
+      defaultValues: {
     username: "",
     email: "",
     password: "",
@@ -33,14 +43,7 @@ const Signup = () => {
   };
 
 
-  const logoHandler = () => {
-    router.push("/");
-  };
-
-
-  const loginHandler = () => {
-    router.push("/login");
-  };
+ 
 
   return (
     <SafeAreaView className="flex-1 px-5 py-8">
@@ -49,7 +52,7 @@ const Signup = () => {
         {/* Logo and heading */}
 
         <View className="mb-10 items-center">
-          <CustomIcon onPress={logoHandler}>
+          <CustomIcon onPress={() => router.push("/")}>
             <Image style={{ height: 50, width: 50 }} source={logo}/>
           </CustomIcon>
 
@@ -145,7 +148,7 @@ const Signup = () => {
           <CustomButton
             buttonContainer="bg-transparent p-2"
             buttonText="font-semibold text-[#0F7660]"
-            onPress={loginHandler}
+            onPress={() => router.push("/login")}
           >
             Login
           </CustomButton>

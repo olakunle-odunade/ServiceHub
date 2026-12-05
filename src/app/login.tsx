@@ -3,12 +3,15 @@ import AppleIcon from "@/assets/images/apple-icon.svg";
 import GoogleIcon from "@/assets/images/google-icon.svg";
 
 import { Image } from "expo-image";
-import { useRouter } from "expo-router";
-import { Text, View } from "react-native";
+import { useNavigation, useRouter } from "expo-router";
+import { Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
+import { Ionicons } from "@expo/vector-icons";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useLayoutEffect } from "react";
 import { useForm } from "react-hook-form";
+import Colors from "../../constants/colors";
 import { logo } from "../../constants/images";
 import { thisYear } from "../../utils/date";
 import LoginSchama, { loginFormDataType } from "../../utils/validation/loginSchema";
@@ -22,6 +25,13 @@ export default function Login() {
 
 
   const router = useRouter();
+  const navigation = useNavigation()
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerLeft: () => <Pressable onPress={() => router.push("/")}><Ionicons name="arrow-back" size={28} color={Colors.primaryDark}/></Pressable>
+    })
+  })
 
   const {control,handleSubmit, formState: {errors}} = useForm<loginFormDataType>({
     resolver: zodResolver(LoginSchama),
@@ -29,29 +39,8 @@ export default function Login() {
   })
 
 
-
-  const googleLogin = () => {
-    return;
-  };
-
-  const appleLogin = () => {
-    return;
-  };
-
-  const forgotPassword = () => {
-    router.push("/forgotPassword")
-  };
-
-  const logoHandler = () => {
-    router.push("/");
-  };
-
   const loginHandler = () => {
     return
-  };
-
-  const signupHandler = () => {
-    router.push("/signup");
   };
 
   return (
@@ -60,7 +49,7 @@ export default function Login() {
 
         {/* Logo and heading */}
         <View className="mb-12 items-center">
-         <CustomIcon onPress={logoHandler}>
+         <CustomIcon onPress={() => router.push("/")}>
           <Image style={{ height: 50, width: 50 }} source={logo}/>
          </CustomIcon>
          
@@ -101,7 +90,7 @@ export default function Login() {
         <CustomButton
           buttonContainer="mb-5 bg-transparent"
           buttonText="text-center text-[#0F7660]"
-          onPress={forgotPassword}
+          onPress={() => router.push("/forgotPassword")}
         >
           Forgot Password?
         </CustomButton>
@@ -109,6 +98,7 @@ export default function Login() {
         {/* Google login */}
         <CustomIcon
           iconContainer="mb-3 rounded-lg border border-gray-300 bg-[#DDF3EA] p-[10px]"
+          onPress={() => {}}
         >
           <GoogleIcon height={20} width={20} />
           <Text className="text-[16px] text-black">
@@ -119,7 +109,7 @@ export default function Login() {
         {/* Apple login */}
         <CustomIcon
           iconContainer="mb-3 rounded-lg border border-gray-300 bg-[#DDF3EA] p-[10px]"
-          onPress={appleLogin}
+          onPress={() => {}}
         >
           <AppleIcon height={20} width={20} />
           <Text className="text-[16px] text-black">
@@ -136,7 +126,7 @@ export default function Login() {
           <CustomButton
             buttonContainer="bg-transparent p-2"
             buttonText="text-[#0F7660] font-semibold"
-            onPress={signupHandler}
+            onPress={() => router.push("/signup")}
           >
             Sign Up
           </CustomButton>

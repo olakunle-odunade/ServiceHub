@@ -13,22 +13,18 @@ const GetStarted2 = () => {
     const router = useRouter()
     const navigation = useNavigation()
 
-    const skipHandler = () => {
-       router.push("/signup")
-     }
    
      useLayoutEffect(() => {
        navigation.setOptions( {
-         headerRight: () => ( <Pressable className="mx-[10px]" onPress={skipHandler}><Text>Skip</Text></Pressable>
-     )
+         headerRight: () => ( <Pressable className="mx-[10px]" onPress={() => router.push("/signup")}><Text className="text-lg">Skip</Text></Pressable>),
+         headerLeft: () => (<Pressable onPress={() => router.push("/get-started1")}><Ionicons name="arrow-back" size={28} color={Colors.primaryDark} /></Pressable>)
+
        })
      }, [navigation])
 
    
 
-    const nextHandler = () => {
-        router.push("/get-started3")
-    }
+
 
  
 
@@ -51,10 +47,10 @@ const GetStarted2 = () => {
                     <View className="flex-row justify-around mt-[30px]">
                         <OnboardingDots currentIndex={1} />
 
-                        <CustomIcon onPress={nextHandler}>
+                        <CustomIcon onPress={() => router.push("/get-started3")}>
                             <Ionicons
                                 name="arrow-forward-circle"
-                                size={36}
+                                size={40}
                                 color={Colors.primaryDark}
                             />
                         </CustomIcon>

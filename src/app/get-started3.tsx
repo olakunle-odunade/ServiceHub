@@ -1,8 +1,9 @@
 
 import BookingPreview from "@/assets/images/BookingPreview.svg"
 import { Ionicons } from "@expo/vector-icons"
-import { useRouter } from "expo-router"
-import { Text, View } from "react-native"
+import { useNavigation, useRouter } from "expo-router"
+import { useLayoutEffect } from "react"
+import { Pressable, Text, View } from "react-native"
 import { SafeAreaView } from "react-native-safe-area-context"
 import Colors from "../../constants/colors"
 import CustomIcon from "./components/ui/buttons/customIcon"
@@ -13,11 +14,15 @@ import OnboardingDots from "./components/ui/onboarding/onboardingDots"
 
 const GetStarted3 = () => {
     const router = useRouter()
+    const navigation = useNavigation()
  
 
-      const nextHandler = () => {
-        router.push("/signup")
-    }
+    useLayoutEffect(() => {
+        navigation.setOptions({
+            headerLeft: () => (<Pressable onPress={() => router.push("/get-started2")}><Ionicons name="arrow-back" size={28} color={Colors.primaryDark}/></Pressable>)
+        })
+
+    }, [navigation])
 
     return (
         <>
@@ -37,10 +42,10 @@ const GetStarted3 = () => {
 
                     <View className="flex-row justify-around mt-[30px]">
                         <OnboardingDots currentIndex={2} />
-                        <CustomIcon onPress={nextHandler}>
+                        <CustomIcon onPress={() => router.push("/signup")}>
                             <Ionicons
                                 name="arrow-forward-circle"
-                                size={36}
+                                size={40}
                                 color={Colors.primaryDark}
                             />
                         </CustomIcon>
